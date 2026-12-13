@@ -18,6 +18,7 @@ import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -165,6 +166,26 @@ public class MainActivity extends Activity {
             bar.setMax(maxVol);
             bar.setProgress(v);
             value.setText(String.valueOf(v));
+
+            final TextView lock = (TextView) row.findViewById(R.id.lock);
+            final boolean locked = VolumeStore.isLocked(this, pkg);
+            lock.setText(locked ? "🔒" : "🔓");
+            lock.setAlpha(locked ? 1f : 0.4f);
+            lock.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    boolean now = !VolumeStore.isLocked(MainActivity.this, pkg);
+                    VolumeStore.setLocked(MainActivity.this, pkg, now);
+                    lock.setText(now ? "🔒" : "🔓");
+                    lock.setAlpha(now ? 1f : 0.4f);
+                    VolumeService svc = VolumeService.peek();
+                    if (svc != null) svc.onLockChanged(pkg, now);
+                    Toast.makeText(MainActivity.this,
+                            (now ? "已锁定（固定按这里的值启动） " : "已解锁（恢复记住上次） ")
+                                    + labelOf(getPackageManager(), pkg),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
 
             bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override
