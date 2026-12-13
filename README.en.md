@@ -2,7 +2,7 @@
 
 **[Download APK](https://github.com/fhqwlt/AppVolume/releases/latest)** · No root required
 
-简体中文 | English
+[简体中文](README.md) | **English**
 
 Remembers a separate **media volume** for each app you care about, and applies it the moment you switch to that app. If you change the volume with the hardware keys inside that app, the new level gets remembered too.
 
