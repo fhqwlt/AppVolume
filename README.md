@@ -133,3 +133,13 @@ adb install -r AppVolume.apk
 ```
 
 覆盖安装必须用同一个 `keystore.jks         本地签名库（不入库，自行用 keytool 生成）
+
+---
+
+## 赞赏
+
+用得上就好。如果愿意请我喝杯咖啡，扫这个码，金额随意：
+
+<p align="center">
+  <img src="assets/reward/wechat.png" width="240" alt="微信收款码">
+</p>
