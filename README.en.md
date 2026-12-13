@@ -64,7 +64,18 @@ The APK is self-signed (RSA 2048, valid until 2056) and is not distributed throu
 - Switch to another managed app → its own stored level is applied.
 - Adjust volume on the launcher, in Settings, or in an unmanaged app → nothing is recorded, so you can't pollute a profile by accident.
 - The per-app sliders on the main screen edit the stored profile directly. They do not change the current system volume; the change takes effect on the next switch.
+- The 🔓 / 🔒 on each row is the **lock** toggle — see the next section.
 
+### Lock (pin one app to a fixed volume)
+
+By default every app is "remember what I left it at". For apps where you want one fixed level every time (Douyin parked at 40, so a random video can't blast you at midnight), tap the small 🔓 on that row — it turns into 🔒:
+
+- **The locked value is the number on that row's slider.** While locked, dragging the slider redefines the fixed value itself.
+- **The hardware keys still work inside that app and are not fought.** That adjustment is simply not written into the profile.
+- **Next time you open the app, volume snaps back to the locked value**, no matter what it was when you left.
+- Tap 🔒 again to go back to "remember last".
+
+A hard lock (pressing volume keys inside the app is instantly pushed back) is deliberately not implemented — the soft lock never fights your fingers.
 ### Coexisting with the hardware keys (important)
 
 They never fight each other. The rules:
