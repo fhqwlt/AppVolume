@@ -119,7 +119,7 @@
 AppVolume\
   build.ps1            手工 aapt2 → javac → d8 → zipalign → apksigner
   fetch-toolchain.ps1  一键下载 JDK17 + build-tools 34 + platform 34（约 300MB）
-  keystore.jks         签名库，alias=app，口令 brightness
+  keystore.jks         本地签名库（不入库，自行用 keytool 生成）
   AndroidManifest.xml
   src\com\zbright\volume\{VolumeService,VolumeStore,MainActivity,AppPickerActivity,AppEntry}.java
   res\...
@@ -132,4 +132,4 @@ pwsh -NoProfile -File .\build.ps1
 adb install -r AppVolume.apk
 ```
 
-覆盖安装必须用同一个 `keystore.jks`，否则签名不一致会装不上（需要先卸载，那样会清掉已存的档案）。
+覆盖安装必须用同一个 `keystore.jks         本地签名库（不入库，自行用 keytool 生成）
