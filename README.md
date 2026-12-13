@@ -1,5 +1,8 @@
 # 分应用音量（com.zbright.volume）
 
+**[下载 APK](https://github.com/fhqwlt/AppVolume/releases/latest)** · 无需 root
+
+
 给每个常用 App 单独记一档**媒体音量**，切过去自动套用；你在那个 App 里拖动音量键改过，也会被记住。
 
 不需要 root，不需要 Xposed。
