@@ -37,6 +37,15 @@
     </LinearLayout>
 
     <TextView
+        android:id="@+id/lock"
+        android:layout_width="34dp"
+        android:layout_height="38dp"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:text="🔓"
+        android:background="?android:attr/selectableItemBackground" />
+
+    <TextView
         android:id="@+id/value"
         android:layout_width="42dp"
         android:layout_height="wrap_content"
