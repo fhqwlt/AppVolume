@@ -104,6 +104,14 @@ public class VolumeService extends AccessibilityService {
         // 走到这里说明是用户在按音量键／拖系统音量条
         String key = current;
         userActUntil = now + 1500;
+        if (key != null && VolumeStore.isLocked(this, key)) {
+            // 锁定的应用：这一次手动调节照常生效、不抢你手上的音量键，
+            // 但不写进档案——档案里的定值不动，下次进来还是那个值。
+            lastNote = "锁定 " + key + "：临时调到 " + v + "，档案仍为 "
+                    + VolumeStore.getVolume(this, key, v);
+            writeHeartbeat();
+            return;
+        }
         if (key != null) {
             VolumeStore.setVolume(this, key, v);
             lastNote = "记账 " + key + "=" + v + "（手动）";
@@ -193,7 +201,7 @@ public class VolumeService extends AccessibilityService {
         @Override
         public void onChange(boolean selfChange) {
             String key = current;
-            if (key != null) {
+            if (key != null && !VolumeStore.isLocked(VolumeService.this, key)) {
                 VolumeStore.setVolume(VolumeService.this, key, readVolume());
             }
         }
@@ -308,6 +316,17 @@ public class VolumeService extends AccessibilityService {
         if (!VolumeStore.isEnabled(this)) return;
         if (pkg.equals(current)) {
             writeVolume(v);
+        }
+    }
+
+    /** 管理界面打开/关掉某个应用的锁定时调用 */
+    public void onLockChanged(String pkg, boolean locked) {
+        if (locked) {
+            int fixed = VolumeStore.getVolume(this, pkg, readVolume());
+            if (pkg.equals(current)) writeVolume(fixed);
+            VolumeStore.setDiag(this, "已锁定 " + pkg + " = " + fixed + "，之后每次进来都用这个值");
+        } else {
+            VolumeStore.setDiag(this, "已解锁 " + pkg + "，恢复为记住上次的值");
         }
     }
 
