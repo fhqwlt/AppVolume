@@ -14,6 +14,7 @@ public final class VolumeStore {
     private static final String K_ENABLED = "enabled";
     private static final String K_MANAGED = "managed";
     private static final String K_VOL = "v_";
+    private static final String K_LOCK = "lock_";
 
     private VolumeStore() {}
 
@@ -48,6 +49,18 @@ public final class VolumeStore {
 
     public static void setVolume(Context c, String pkg, int v) {
         sp(c).edit().putInt(K_VOL + pkg, v).apply();
+    }
+
+    /**
+     * 锁定：这个应用的音量以本应用里设的那个值为准，
+     * 用户在外面（音量键 / 系统音量条）改了也会被改回来，下次打开还是这个值。
+     */
+    public static boolean isLocked(Context c, String pkg) {
+        return sp(c).getBoolean(K_LOCK + pkg, false);
+    }
+
+    public static void setLocked(Context c, String pkg, boolean v) {
+        sp(c).edit().putBoolean(K_LOCK + pkg, v).apply();
     }
 
     /** 诊断信息，显示在主界面，用来确认事件是否到达 */
