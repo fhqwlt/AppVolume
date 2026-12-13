@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">分应用音量</string>
+    <string name="service_label">分应用音量 · 记忆</string>
+    <string name="pick_title">选择要管理的应用</string>
+    <string name="acc_desc">按应用分别记忆媒体音量：切换到某个应用时自动套用它上次的音量。只读取前台应用的包名，不读取任何界面内容。</string>
+</resources>
