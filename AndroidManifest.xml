@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.zbright.volume"
-    android:versionCode="1"
-    android:versionName="1.0">
+    android:versionCode="3"
+    android:versionName="1.2">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
 
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
 
@@ -25,7 +26,7 @@
         android:label="@string/app_name"
         android:icon="@drawable/ic_launcher"
         android:allowBackup="false"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/AppThemeDark">
 
         <activity
             android:name="com.zbright.volume.MainActivity"
@@ -42,6 +43,11 @@
             android:exported="false"
             android:label="@string/pick_title" />
 
+        <activity
+            android:name="com.zbright.volume.SettingsActivity"
+            android:exported="true"
+            android:label="设置" />
+
         <service
             android:name="com.zbright.volume.VolumeService"
             android:exported="true"
@@ -57,3 +63,5 @@
 
     </application>
 </manifest>
+
+
